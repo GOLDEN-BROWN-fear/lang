@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World.Languify — Boshqaruv paneli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1E2A45;
+            --parchment: #F4EEDD;
+            --card: #FFFDF7;
+            --brass: #B8862F;
+            --brass-light: #E8C77E;
+            --jade: #2F6F5E;
+            --stone: #6B6455;
+        }
+
+        body {
+            background-color: var(--parchment);
+            background-image: radial-gradient(rgba(30, 42, 69, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+        }
+
+        .font-display {
+            font-family: 'Fraunces', serif;
+        }
+
+        .font-mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* Passport-stamp double ring */
+        .stamp-ring {
+            position: relative;
+        }
+
+        .stamp-ring::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px dashed currentColor;
+            border-radius: 9999px;
+            opacity: .45;
+            pointer-events: none;
+        }
+
+        /* Boarding-pass tear line + punch holes */
+        .tear-line {
+            position: relative;
+            width: 0;
+        }
+
+        .tear-line::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 0;
+            border-left: 2px dashed rgba(244, 238, 221, 0.3);
+        }
+
+        .tear-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: var(--parchment);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 0 var(--parchment);
+        }
+
+        .tear-line-bottom-hole {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: var(--parchment);
+            transform: translate(-50%, 50%);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-rise {
+            animation: rise .7s cubic-bezier(.2, .7, .3, 1) both;
+        }
+
+        @keyframes pulse-ring {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(184, 134, 47, 0.35);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(184, 134, 47, 0);
+            }
+        }
+
+        .pulse-today {
+            animation: pulse-ring 2.4s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+    <header class="sticky top-0 z-20 bg-[#FFFDF7]/85 backdrop-blur border-b-2 border-dashed border-[#B8862F]/40">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 py-4 flex items-center justify-between gap-6">
+
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <span
+                    class="stamp-ring w-9 h-9 rounded-full border-2 border-[#1E2A45] flex items-center justify-center text-[#1E2A45]">
+                    <span class="font-display text-sm font-bold relative">W</span>
+                </span>
+                <span class="font-display text-xl sm:text-2xl font-semibold tracking-tight">
+                    World<span class="text-[#B8862F]">.</span>Languify
+                </span>
+            </a>
+
+            <nav
+                class="hidden md:flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.15em] text-[#6B6455]">
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Darslar</a>
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Lug'at</a>
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Reyting</a>
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Yordam</a>
+            </nav>
+
+            <div class="flex items-center gap-1.5 text-[#1E2A45]">
+                <button aria-label="Qidiruv"
+                    class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#2F6F5E]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8862F] transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" class="w-[18px] h-[18px]">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+                <button aria-label="Bildirishnomalar"
+                    class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#2F6F5E]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8862F] transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px]">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                </button>
+                <button aria-label="Til"
+                    class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#2F6F5E]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8862F] transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" class="w-[18px] h-[18px]">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18" />
+                    </svg>
+                </button>
+                <button aria-label="Profil"
+                    class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#2F6F5E]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B8862F] transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px]">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 sm:px-10 py-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="lg:col-span-2 space-y-6">
+
+            <section
+                class="animate-rise bg-[#FFFDF7] rounded-3xl border border-[#1E2A45]/10 shadow-[0_1px_2px_rgba(30,42,69,0.04),0_16px_32px_-16px_rgba(30,42,69,0.18)] p-7 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
+
+                    <div class="flex-1 min-w-0">
+                        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8862F] mb-3">
+                            B2 darajasiga yo'l — 18-kun
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-[2.6rem] leading-[1.1] font-semibold mb-4">
+                            Salom! Bugun nimani<br class="hidden sm:block"> o'rganamiz?
+                        </h2>
+                        <p class="text-[#6B6455] mb-7 max-w-md leading-relaxed">
+                            Kunlik natijalaringiz zo'r ko'rinyapti. Shu sur'atda davom eting va B2 darajasiga oyning
+                            oxirigacha yetib boring.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-5">
+                            <button
+                                class="bg-[#1E2A45] text-[#F4EEDD] px-6 py-3 rounded-full font-medium hover:bg-[#B8862F] hover:text-[#1E2A45] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8862F]">
+                                Darsni davom ettirish →
+                            </button>
+
+                            <div class="flex items-center gap-3 flex-1 min-w-[140px]">
+                                <div class="flex-1 h-1.5 rounded-full bg-[#1E2A45]/10 overflow-hidden">
+                                    <div class="h-full rounded-full bg-[#2F6F5E]" style="width:65%"></div>
+                                </div>
+                                <span class="font-mono text-xs text-[#1E2A45]/70 sm:hidden">65%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="hidden sm:flex shrink-0 stamp-ring w-28 h-28 rounded-full border-2 border-[#1E2A45] items-center justify-center flex-col rotate-[-7deg] text-[#1E2A45] mt-1">
+                        <span class="font-display text-3xl font-bold relative">65%</span>
+                        <span class="font-mono text-[8px] tracking-[0.15em] relative">B2 YO'LIDA</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+
+                <div class="animate-rise relative bg-[#FFFDF7] rounded-2xl border-t-[3px] border-dashed border-[#B8862F] p-5"
+                    style="animation-delay:.05s">
+                    <span
+                        class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#F4EEDD] border border-[#1E2A45]/15 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#B8862F]"></span>
+                    </span>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6455]">O'rganilgan so'zlar</p>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2">1,284</h3>
+                </div>
+
+                <div class="animate-rise relative bg-[#FFFDF7] rounded-2xl border-t-[3px] border-dashed border-[#B8862F] p-5"
+                    style="animation-delay:.1s">
+                    <span
+                        class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#F4EEDD] border border-[#1E2A45]/15 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#B8862F]"></span>
+                    </span>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6455]">O'rganilgan darslar</p>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2">48</h3>
+                </div>
+
+                <div class="animate-rise relative bg-[#FFFDF7] rounded-2xl border-t-[3px] border-dashed border-[#B8862F] p-5"
+                    style="animation-delay:.15s">
+                    <span
+                        class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#F4EEDD] border border-[#1E2A45]/15 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#B8862F]"></span>
+                    </span>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6455]">O'rganish vaqti</p>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2">12s 35m</h3>
+                </div>
+
+                <div class="animate-rise relative bg-[#FFFDF7] rounded-2xl border-t-[3px] border-dashed border-[#B8862F] p-5"
+                    style="animation-delay:.2s">
+                    <span
+                        class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#F4EEDD] border border-[#1E2A45]/15 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#B8862F]"></span>
+                    </span>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6455]">Ketma-ket kunlar</p>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2 flex items-center gap-1.5">
+                        14 kun
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#B8862F" class="w-4 h-4">
+                            <path
+                                d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1-.5-2-1-2 1 4-1 6-3 6a5 5 0 0 1-5-5c0-4 3-5 3-9 2 1 4 3 3 2z" />
+                        </svg>
+                    </h3>
+                </div>
+
+            </section>
+        </div>
+
+        <div class="space-y-6">
+
+            <section class="animate-rise bg-[#FFFDF7] rounded-2xl border border-[#1E2A45]/10 p-6"
+                style="animation-delay:.1s">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.15em] text-[#6B6455] mb-5">Bu haftalik izlar</h3>
+
+                <div class="flex justify-between text-center">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="font-mono text-[11px] text-[#6B6455]">M</span>
+                        <span
+                            class="stamp-ring w-8 h-8 rounded-full bg-[#1E2A45] border-2 border-[#1E2A45] text-[#F4EEDD] flex items-center justify-center">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                class="w-3.5 h-3.5 relative">
+                                <polyline points="4 12 9 17 20 6" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="font-mono text-[11px] text-[#6B6455]">T</span>
+                        <span
+                            class="stamp-ring w-8 h-8 rounded-full bg-[#1E2A45] border-2 border-[#1E2A45] text-[#F4EEDD] flex items-center justify-center">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                class="w-3.5 h-3.5 relative">
+                                <polyline points="4 12 9 17 20 6" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="font-mono text-[11px] text-[#6B6455]">W</span>
+                        <span
+                            class="stamp-ring w-8 h-8 rounded-full bg-[#1E2A45] border-2 border-[#1E2A45] text-[#F4EEDD] flex items-center justify-center">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                class="w-3.5 h-3.5 relative">
+                                <polyline points="4 12 9 17 20 6" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="font-mono text-[11px] text-[#B8862F] font-semibold">T</span>
+                        <span
+                            class="pulse-today w-8 h-8 rounded-full border-2 border-dashed border-[#B8862F] flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#B8862F]"></span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="font-mono text-[11px] text-[#6B6455]/50">F</span>
+                        <span class="w-8 h-8 rounded-full border border-dotted border-[#6B6455]/40"></span>
+                    </div>
+                </div>
+
+                <p
+                    class="font-mono text-[11px] text-[#2F6F5E] text-center mt-5 pt-4 border-t border-dashed border-[#1E2A45]/10">
+                    14 kunlik ketma-ketlik — davom eting!
+                </p>
+            </section>
+
+            <section class="animate-rise relative bg-[#1E2A45] text-[#F4EEDD] rounded-2xl overflow-hidden"
+                style="animation-delay:.15s">
+                <div class="flex">
+                    <div class="w-16 sm:w-20 shrink-0 flex items-center justify-center py-7">
+                        <span
+                            class="stamp-ring w-9 h-9 rounded-full border-2 border-[#E8C77E] text-[#E8C77E] flex items-center justify-center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                class="w-4 h-4 relative">
+                                <polygon points="12 2 15 9 22 9.5 17 14.5 18.5 21.5 12 18 5.5 21.5 7 14.5 2 9.5 9 9" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <div class="tear-line">
+                        <span class="tear-line-bottom-hole"></span>
+                    </div>
+
+                    <div class="flex-1 p-6">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8C77E] mb-2">Taklif</p>
+                        <h3 class="font-display text-lg font-semibold mb-2">Premium xizmat</h3>
+                        <p class="text-sm text-[#F4EEDD]/75 mb-5 leading-relaxed">
+                            Kengaytirilgan tahlillar va shaxsiy repetitorlik imkoniyatlarini oching.
+                        </p>
+                        <a href="language.html"
+                            class="inline-block bg-[#E8C77E] text-[#1E2A45] px-5 py-2.5 rounded-full font-medium text-sm hover:bg-[#F4EEDD] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C77E]">
+                            Hoziroq faollashtirish →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="border-t-2 border-dashed border-[#B8862F]/30 mt-4">
+        <div
+            class="max-w-7xl mx-auto px-6 sm:px-10 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#6B6455]">
+            <p class="font-display font-semibold text-[#1E2A45]">World.Languify</p>
+
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-wide">
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Maxfiylik siyosati</a>
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Foydalanish shartlari</a>
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Yordam markazi</a>
+                <a href="#" class="hover:text-[#1E2A45] transition-colors">Biz bilan bog'laning</a>
+            </div>
+
+            <p class="font-mono text-[11px]">© 2024 World.Languify</p>
+        </div>
+    </footer>
+
+</body>
+
+</html> 

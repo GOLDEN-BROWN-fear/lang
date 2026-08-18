@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz haqimizda — World.Languify</title>
+    <meta name="description"
+        content="World.Languify haqida: bizning maqsadimiz, tamoyillarimiz va til o'rganishni har kim uchun qulay qilish yo'lidagi safarimiz.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23141C42'/%3E%3Cpath d='M12 5a7 7 0 100 14 7 7 0 000-14zm0 0c1.8 1.7 2.8 4 2.8 7s-1 5.3-2.8 7m0-14c-1.8 1.7-2.8 4-2.8 7s1 5.3 2.8 7M5.3 9.5h13.4M5.3 14.5h13.4' stroke='%23F5F6FB' stroke-width='1.1' fill='none'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F5F6FB;
+            --surface: #FFFFFF;
+            --ink: #161B34;
+            --ink-soft: #5B6083;
+            --ink-faint: #9096B5;
+            --line: #DEE2F0;
+            --brand-deep: #141C42;
+
+            --go: #1E9C86;
+            --go-bg: #E4F6F1;
+            --pro: #C98A2A;
+            --pro-bg: #FBF0DC;
+            --max: #6C4E9E;
+            --max-bg: #EFE8F8;
+
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+
+            --shadow-sm: 0 1px 2px rgba(20, 28, 66, 0.06);
+            --shadow-md: 0 12px 30px rgba(20, 28, 66, 0.08);
+            --shadow-lg: 0 24px 60px rgba(20, 28, 66, 0.14);
+
+            --font-display: "Fraunces", serif;
+            --font-body: "Inter", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-body);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--brand-deep);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 246, 251, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+        }
+
+        .brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark svg {
+            flex-shrink: 0;
+        }
+
+        .brand-mark span {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 22px;
+            color: var(--brand-deep);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--brand-deep);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            padding: 11px 20px;
+            border-radius: var(--radius-pill);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #1E285A;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .nav-link svg {
+            transition: transform 0.2s ease;
+        }
+
+        .nav-link:hover svg {
+            transform: translateX(2px);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 96px 24px 90px;
+            text-align: center;
+        }
+
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-blob.b1 {
+            width: 320px;
+            height: 320px;
+            background: var(--go);
+            top: -80px;
+            left: 8%;
+        }
+
+        .hero-blob.b2 {
+            width: 280px;
+            height: 280px;
+            background: var(--pro);
+            top: 40px;
+            right: 6%;
+        }
+
+        .hero-blob.b3 {
+            width: 260px;
+            height: 260px;
+            background: var(--max);
+            bottom: -120px;
+            left: 42%;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            padding-bottom: 18px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(2.1rem, 4.4vw + 1rem, 3.4rem);
+            line-height: 1.18;
+            color: var(--brand-deep);
+            letter-spacing: -0.01em;
+        }
+
+        .hero-title .soft {
+            font-weight: 500;
+            color: var(--go);
+            font-style: italic;
+        }
+
+        .hero-sub {
+            margin-top: 26px;
+            font-size: 17px;
+            color: var(--ink-soft);
+            max-width: 620px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            margin-top: 36px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14.5px;
+            color: var(--brand-deep);
+            padding-bottom: 3px;
+            border-bottom: 1.5px solid var(--brand-deep);
+            transition: gap 0.2s ease, opacity 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            gap: 13px;
+        }
+
+        .hero-cta svg {
+            transition: transform 0.2s ease;
+        }
+
+        /* ---------- Section shell ---------- */
+        section.block {
+            padding: 20px 24px 100px;
+        }
+
+        .block-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 48px;
+        }
+
+        .block-head h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(1.6rem, 2.4vw + 1rem, 2.2rem);
+            color: var(--brand-deep);
+            letter-spacing: -0.01em;
+        }
+
+        .block-head p {
+            margin-top: 14px;
+            color: var(--ink-soft);
+            font-size: 15.5px;
+        }
+
+        /* ---------- Story ---------- */
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-copy h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(1.5rem, 2.2vw + 1rem, 2rem);
+            color: var(--brand-deep);
+            margin-bottom: 18px;
+        }
+
+        .story-copy p {
+            color: var(--ink-soft);
+            font-size: 15.5px;
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .story-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-tile {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-tile .num {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 32px;
+            color: var(--brand-deep);
+        }
+
+        .stat-tile .label {
+            margin-top: 8px;
+            font-size: 13.5px;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Values ---------- */
+        .values {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .value-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .value-card:nth-child(1) .value-icon {
+            background: var(--go-bg);
+        }
+
+        .value-card:nth-child(2) .value-icon {
+            background: var(--pro-bg);
+        }
+
+        .value-card:nth-child(3) .value-icon {
+            background: var(--max-bg);
+        }
+
+        .value-card:nth-child(4) .value-icon {
+            background: var(--go-bg);
+        }
+
+        .value-card h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--brand-deep);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* ---------- CTA band ---------- */
+        .cta-band {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--brand-deep);
+            border-radius: var(--radius-xl);
+            padding: 56px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-band h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(1.5rem, 2.2vw + 1rem, 2rem);
+            color: #fff;
+        }
+
+        .cta-band p {
+            margin-top: 10px;
+            color: #A7ACD0;
+            font-size: 15px;
+            max-width: 420px;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-solid {
+            background: #fff;
+            color: var(--brand-deep);
+            font-weight: 600;
+            font-size: 14.5px;
+            padding: 13px 26px;
+            border-radius: var(--radius-pill);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            border: 1px solid #33396B;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            padding: 13px 26px;
+            border-radius: var(--radius-pill);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: #1E285A;
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Footer ---------- */
+        .site-footer {
+            background: var(--brand-deep);
+            color: #C9CDE6;
+            margin-top: 20px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 48px;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 72px 24px 48px;
+        }
+
+        .footer-brand .brand-mark span {
+            color: #fff;
+        }
+
+        .footer-brand p {
+            margin-top: 16px;
+            font-size: 14.5px;
+            line-height: 1.7;
+            max-width: 320px;
+            color: #A7ACD0;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #33396B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #C9CDE6;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-social a:nth-child(1):hover {
+            background: var(--go);
+            border-color: var(--go);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer-social a:nth-child(2):hover {
+            background: var(--pro);
+            border-color: var(--pro);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer-social a:nth-child(3):hover {
+            background: var(--max);
+            border-color: var(--max);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer-col h3 {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #7A80AC;
+            margin-bottom: 18px;
+        }
+
+        .footer-col a,
+        .footer-col p {
+            display: block;
+            font-size: 14.5px;
+            color: #C9CDE6;
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            transition: color 0.2s ease;
+            width: fit-content;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #262C58;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: #7A80AC;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 22px;
+        }
+
+        .footer-legal a {
+            font-size: 13px;
+            color: #7A80AC;
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal a:hover {
+            color: #fff;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .story {
+                grid-template-columns: 1fr;
+            }
+
+            .values {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .hero {
+                padding: 72px 20px 70px;
+            }
+
+            .cta-band {
+                padding: 40px 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav {
+                padding: 14px 18px;
+            }
+
+            .brand-mark span {
+                font-size: 19px;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .story-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="nav">
+            <a href="index.html" class="brand-mark" aria-label="World.Languify — bosh sahifa">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                    <rect width="24" height="24" rx="7" fill="#141C42" />
+                    <path
+                        d="M12 5a7 7 0 100 14 7 7 0 000-14zm0 0c1.8 1.7 2.8 4 2.8 7s-1 5.3-2.8 7m0-14c-1.8 1.7-2.8 4-2.8 7s1 5.3 2.8 7M5.3 9.5h13.4M5.3 14.5h13.4"
+                        stroke="#F5F6FB" stroke-width="1.1" />
+                </svg>
+                <span>World.Languify</span>
+            </a>
+
+            <a href="index.html" class="nav-link">
+                <span>Bosh sahifa</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-blob b1"></span>
+            <span class="hero-blob b2"></span>
+            <span class="hero-blob b3"></span>
+
+            <div class="hero-inner">
+                <span class="eyebrow">Bizning hikoyamiz</span>
+                <h1 class="hero-title">
+                    Har bir inson <span class="soft">yangi til</span> orqali <br>
+                    dunyosini kengaytirishga loyiq
+                </h1>
+                <p class="hero-sub">
+                    World.Languify — til o'rganishni zerikarli darslikdan chiqarib, har kuni intiqlik bilan
+                    kutadigan mashg'ulotga aylantirish uchun yaratilgan platforma. Biz sun'iy intellekt,
+                    professional o'qituvchilar va o'yinlashtirilgan mashqlarni bitta joyda birlashtiramiz.
+                </p>
+                <a href="language.html" class="hero-cta">
+                    <span>Rejalarni ko'rish</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12l7 7 7-7" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="wrap story">
+                <div class="story-copy">
+                    <h2>Nega World.Languify?</h2>
+                    <p>
+                        Ko'pchilik til o'rganishni darslik yopilgan zahoti tashlab qo'yadi — sabab motivatsiya
+                        emas, balki noto'g'ri metodika. Shu uchun biz o'rganishni uchta ustunga qurdik: real
+                        muloqot amaliyoti, kundalik odat va har bir qadam uchun mukofot.
+                    </p>
+                    <p>
+                        Platformada 60 dan ortiq til, AI suhbat hamrohi va sohasi bo'yicha tajribali
+                        o'qituvchilar bir joyda. Siz qaysi darajada bo'lishingizdan qat'i nazar, o'z
+                        sur'atingizda, istalgan qurilmada davom etasiz.
+                    </p>
+                </div>
+                <div class="story-stats">
+                    <div class="stat-tile">
+                        <div class="num">60+</div>
+                        <div class="label">o'rganish mumkin bo'lgan til</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="num">3</div>
+                        <div class="label">obuna rejasi — Go, Pro, Maximum</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="num">24/7</div>
+                        <div class="label">AI suhbat hamrohi yordami</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="num">Har kuni</div>
+                        <div class="label">yangi challenge va mukofot</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="wrap">
+                <div class="block-head">
+                    <span class="eyebrow">Tamoyillarimiz</span>
+                    <h2>Har bir qarorimiz ortida shu to'rttasi bor</h2>
+                    <p>Mahsulotni qurishda biz shu qadriyatlarga tayanamiz.</p>
+                </div>
+
+                <div class="values">
+                    <div class="value-card">
+                        <div class="value-icon">🎯</div>
+                        <h3>Amaliyot birinchi</h3>
+                        <p>Faqat qoidalarni yodlash emas — real vaziyatlarda gapirish va yozishni o'rgatamiz.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>Inson + texnologiya</h3>
+                        <p>AI takrorlanuvchi mashqlarni oladi, o'qituvchi esa chuqur tushuntirish va motivatsiyani beradi.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🔥</div>
+                        <h3>Kichik, muntazam qadamlar</h3>
+                        <p>Kunlik challenge va streak orqali til o'rganish kundalik odatga aylanadi.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💎</div>
+                        <h3>Ochiq va tushunarli</h3>
+                        <p>Narxlar, progress va mukofotlar — hammasi aniq, yashirin shartlarsiz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" style="padding-bottom: 110px;">
+            <div class="wrap">
+                <div class="cta-band">
+                    <div>
+                        <h2>O'z tilingiz sayohatini boshlashga tayyormisiz?</h2>
+                        <p>Bugun ro'yxatdan o'ting va birinchi kunlik challenge'ingiz uchun mukofot yutib oling.</p>
+                    </div>
+                    <div class="cta-actions">
+                        <a href="index.html" class="btn-solid">Boshlash</a>
+                        <a href="page.html" class="btn-outline">Sovg'alarni ko'rish</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="brand-mark">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                        <rect width="24" height="24" rx="7" fill="#2A3070" />
+                        <path
+                            d="M12 5a7 7 0 100 14 7 7 0 000-14zm0 0c1.8 1.7 2.8 4 2.8 7s-1 5.3-2.8 7m0-14c-1.8 1.7-2.8 4-2.8 7s1 5.3 2.8 7M5.3 9.5h13.4M5.3 14.5h13.4"
+                            stroke="#F5F6FB" stroke-width="1.1" />
+                    </svg>
+                    <span>World.Languify</span>
+                </div>
+                <p>Dunyoning istalgan nuqtasidan, o'z sur'atingizda til o'rganing. World.Languify — millionlab
+                    foydalanuvchi tanlovi.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Telegram">TG</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Sahifalar</h3>
+                <a href="index.html">Bosh sahifa</a>
+                <a href="language.html#rejalar">Obuna rejalari</a>
+                <a href="page.html">Sovg'alar</a>
+                <a href="home.html">Biz haqimizda</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Aloqa</h3>
+                <a href="mailto:hello@worldlanguify.uz">hello@worldlanguify.uz</a>
+                <a href="tel:+998901234567">+998 90 123 45 67</a>
+                <p>Toshkent, O'zbekiston</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 World.Languify. Barcha huquqlar himoyalangan.</p>
+            <div class="footer-legal">
+                <a href="#">Maxfiylik siyosati</a>
+                <a href="#">Foydalanish shartlari</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
